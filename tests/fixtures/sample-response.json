@@ -1,0 +1,53 @@
+{
+  "id": "resp_0f23063a5e95a0c4006a5593d0abcc8196991a16e126381e85",
+  "object": "response",
+  "created_at": 1783993297,
+  "status": "completed",
+  "output": [
+    {
+      "id": "ws_0f23063a5e95a0c4006a5593d2b67c81968c1fdae356ffa338",
+      "type": "web_search_call",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "queries": ["site:nber.org Industrial Revolution working paper"],
+        "query": "site:nber.org Industrial Revolution working paper"
+      }
+    },
+    {
+      "id": "ig_0f23063a5e95a0c4006a5593d499588196a77a9f0d145d7861",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "result": "iVBORw0KGgoAAAANSUhEUg==",
+      "revised_prompt": "Imagen educativa",
+      "size": "1536x1024"
+    },
+    {
+      "id": "msg_0f23063a5e95a0c4006a559415096081969e0bca1bfd63ad7f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "end_index": 530,
+              "start_index": 464,
+              "title": "What Was the Industrial Revolution? | NBER",
+              "url": "https://www.nber.org/papers/w23547?utm_source=openai"
+            }
+          ],
+          "logprobs": [],
+          "text": "Listo: ya generé la imagen sobre la **Primera Revolución Industrial**.\n\n1. **Robert E. Lucas Jr.** ([nber.org](https://www.nber.org/papers/w23547?utm_source=openai))"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}
