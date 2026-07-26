@@ -37,6 +37,7 @@ function stripDataUri(base64: string): string {
 function buildBody(parsed: ParsedMessage, responseId: string, includeImage: boolean) {
   const body: Record<string, unknown> = {
     "Content": parsed.content,
+    "role": "assitant",
   };
 
   if (includeImage && parsed.image) {

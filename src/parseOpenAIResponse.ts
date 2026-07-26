@@ -44,7 +44,7 @@ export function parseOpenAIResponse(response: OpenAIResponse): ParsedMessage {
 
   const content = texts.join("\n\n").trim();
 
-  if (!content) {
+  if (!content && !image) {
     throw new NoMessageError();
   }
 

@@ -40,7 +40,9 @@ app.post("/create-bubble-message", async (c) => {
     return c.json({ error: "Body inválido: se esperaba JSON" }, 400);
   }
 
-  const parsedRaw = responseSchema.safeParse(raw);
+  const parsedRaw = responseSchema.safeParse(
+    typeof raw === "string" ? JSON.parse(raw) : raw,
+  );
   if (!parsedRaw.success) {
     return c.json(
       {

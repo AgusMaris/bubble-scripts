@@ -27,7 +27,7 @@ describe("parseOpenAIResponse", () => {
     expect(result.content).not.toContain("image_generation_call");
   });
 
-  it("falla con NoMessageError si no hay message con texto", () => {
+  it("falla con NoMessageError si no hay message con texto ni imagen", () => {
     const noMessage = {
       id: "resp_123",
       output: [
@@ -40,6 +40,36 @@ describe("parseOpenAIResponse", () => {
     } as unknown as OpenAIResponse;
 
     expect(() => parseOpenAIResponse(noMessage)).toThrow(NoMessageError);
+  });
+
+  it("acepta respuesta con solo imagen y sin texto", () => {
+    const onlyImage = {
+      id: "resp_img",
+      output: [
+        {
+          id: "ig_1",
+          type: "image_generation_call",
+          status: "completed",
+          output_format: "png",
+          result: "ONLY_IMG_BASE64",
+        },
+      ],
+    } as unknown as OpenAIResponse;
+
+    const result = parseOpenAIResponse(onlyImage);
+    expect(result.content).toBe("");
+    expect(result.image).toBeDefined();
+    expect(result.image!.base64).toBe("ONLY_IMG_BASE64");
+    expect(result.image!.ext).toBe("png");
+  });
+
+  it("lanza NoMessageError si output es null", () => {
+    const nullOutput = {
+      id: "resp_null",
+      output: null,
+    } as unknown as OpenAIResponse;
+
+    expect(() => parseOpenAIResponse(nullOutput)).toThrow(NoMessageError);
   });
 
   it("funciona sin imagen (solo message)", () => {
